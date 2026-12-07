@@ -22,10 +22,17 @@ jobs:
         uses: actions/checkout@v5
 
       - name: Controler les liens des sources
-        run: node .github/check-links.js
+        id: controle
+        run: |
+          node .github/check-links.js
+          if [ -f liens-morts.md ]; then
+            echo "morts=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "morts=non" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Signaler les liens morts dans une issue
-        if: hashFiles('liens-morts.md') != ''
+        if: steps.controle.outputs.morts == 'oui'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -43,5 +50,6 @@ jobs:
           fi
 
       - name: Confirmer l'absence de lien mort
-        if: hashFiles('liens-morts.md') == ''
-        run: echo "Aucun lien mort : aucune issue ouverte, aucun courriel envoye."
+        if: steps.controle.outputs.morts == 'non'
+        run: |
+          echo "Aucun lien mort : aucune issue ouverte, aucun courriel envoye."
