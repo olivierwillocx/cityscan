@@ -9182,9 +9182,9 @@ LABMR.fiches.push(...
   },
   "sources": [
    {
-    "media": "rbb24",
+    "media": "Berlin.de (dpa)",
     "date": "05/12/2024",
-    "url": "https://www.rbb24.de/politik/beitrag/2024/12/wohnungsbau-berlin-schneller-bauen-gesetz-agh.html"
+    "url": "https://www.berlin.de/aktuelles/9335847-958090-schneller-bauen-abgeordnete-beschliessen.html"
    },
    {
     "media": "Berliner Zeitung",

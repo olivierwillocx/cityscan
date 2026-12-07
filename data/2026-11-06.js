@@ -540,16 +540,6 @@ LABMR.fiches.push(...
     "url": "https://www.renfrewshire24.co.uk/2026/11/04/flooding-review-will-be-led-by-council-after-independent-review-proposal-defeated/"
    },
    {
-    "media": "The Herald (via Yahoo News UK)",
-    "date": "3 novembre 2026",
-    "url": "https://uk.news.yahoo.com/council-probe-renfrew-flood-defence-170308414.html"
-   },
-   {
-    "media": "BBC News (via Yahoo)",
-    "date": "3 novembre 2026",
-    "url": "https://nz.news.yahoo.com/council-order-review-flood-barriers-191653935.html"
-   },
-   {
     "media": "The Herald",
     "date": "5 novembre 2026",
     "url": "https://www.heraldscotland.com/news/26700304.renfrew-flood-barrier-system-called-fundamentally-flawed/"

@@ -309,7 +309,7 @@ LABMR.fiches.push(...[
  "sources": [
   {"media": "El Nacional", "date": "18 novembre 2026", "url": "https://www.elnacional.cat/ca/barcelona/barcelona-cedeix-cinc-solars-construccio-410-pisos-operador-metropolita-habitatge_1727447_102.html"},
   {"media": "La Vanguardia", "date": "18 novembre 2026", "url": "https://www.lavanguardia.com/local/barcelona/20261118/11687149/barcelona-cede-operador-metropolitano-vivienda-cinco-solares-construir-410-pisos.html"},
-  {"media": "Ajuntament de Barcelona (dossier de presse HMB)", "date": "5 novembre 2021", "url": "https://ajuntament.barcelona.cat/premsa/wp-content/uploads/2021/11/HMB-VERSIO-DEF-2_revSP.pdf"},
+  {"media": "Ajuntament de Barcelona (présentation d'HMB)", "date": "4 novembre 2021", "url": "https://ajuntament.barcelona.cat/premsa/2021/11/04/presentacio-dhmb-la-primera-societat-mixta-dhabitatge-de-lloguer-assequible-despanya-que-construira-4-500-habitatges-a-la-ciutat-i-larea-metropolitana-de-barcelona/"},
   {"media": "ARA (recours du Sindicat de Llogateres)", "date": "7 novembre 2026", "url": "https://es.ara.cat/sociedad/barcelona/llevan-ayuntamiento-barcelona-tribunales-no-cumplir-reserva-30-vivienda-protegida_1_5903484.html"}
  ],
  "ville": {
