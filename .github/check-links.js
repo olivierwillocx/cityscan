@@ -5,8 +5,9 @@
 // Il teste l'adresse de chaque source et distingue :
 //   - lien MORT      : la page n'existe plus (404, 410) ou le site n'existe plus (nom de domaine introuvable)
 //   - non vérifiable : le site refuse les robots (403, 429), est lent ou en panne (délai dépassé, 5xx)
-// Seuls les liens morts font échouer le contrôle : GitHub envoie alors un courriel d'alerte
-// au propriétaire du dépôt, avec la liste des fiches à corriger dans le résumé de l'exécution.
+// Seuls les liens morts donnent lieu à une alerte : le contrôle écrit alors liens-morts.md
+// et le workflow ouvre (ou met à jour) une issue GitHub portant la liste des fiches à corriger.
+// L'exécution ne tombe jamais en échec, donc aucun courriel n'arrive s'il n'y a rien à corriger.
 
 const fs = require("fs");
 const path = require("path");
@@ -105,9 +106,18 @@ async function main() {
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
 
+  // Les liens morts ne font plus échouer l'exécution : le workflow ouvre (ou met à jour)
+  // une issue GitHub portant la liste, et aucun courriel n'est envoyé s'il n'y en a pas.
   if (dead.length) {
-    console.log("::error::" + dead.length + " lien(s) mort(s) parmi les sources citées");
-    process.exit(1);
+    let issue = `${dead.length} lien(s) mort(s) parmi les sources citées, relevé(s) le ${new Date().toISOString().slice(0, 10)}.\n\n`;
+    issue += `| Fiche | Média | Adresse | Constat |\n|---|---|---|---|\n`;
+    for (const u of dead) for (const x of byUrl.get(u)) {
+      const r = results.get(u);
+      issue += `| ${x.id} | ${x.media} | ${u} | ${r.status || r.error} |\n`;
+    }
+    issue += `\nLes ${count.unverifiable} adresses non vérifiables (sites qui refusent les robots, lents ou en panne) ne sont pas reprises ici : voir le résumé de l'exécution.\n`;
+    fs.writeFileSync(path.join(ROOT, "liens-morts.md"), issue);
+    console.log("::warning::" + dead.length + " lien(s) mort(s) parmi les sources citées");
   }
 }
 

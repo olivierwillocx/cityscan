@@ -1,12 +1,17 @@
 name: Controle des liens (sources des fiches)
 
 # Chaque lundi, verifie que les sources citees dans les fiches existent toujours.
-# En cas de lien mort, l'execution echoue et GitHub envoie un courriel d'alerte ;
-# la liste des fiches a corriger figure dans le resume de l'execution.
+# L'execution ne tombe jamais en echec : en cas de lien mort, elle ouvre (ou met a jour)
+# l'issue « Liens morts a corriger » avec la liste des fiches concernees, et GitHub
+# previent par courriel. S'il n'y a aucun lien mort, rien n'est envoye.
 on:
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
 
 jobs:
   liens:
@@ -18,3 +23,25 @@ jobs:
 
       - name: Controler les liens des sources
         run: node .github/check-links.js
+
+      - name: Signaler les liens morts dans une issue
+        if: hashFiles('liens-morts.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh label create liens-morts --color B60205 \
+            --description "Sources citees dont la page n'existe plus" 2>/dev/null || true
+          numero=$(gh issue list --label liens-morts --state open \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$numero" ]; then
+            gh issue comment "$numero" --body-file liens-morts.md
+            echo "Issue #$numero mise a jour."
+          else
+            gh issue create --title "Liens morts a corriger (sources des fiches)" \
+              --label liens-morts --body-file liens-morts.md
+          fi
+
+      - name: Confirmer l'absence de lien mort
+        if: hashFiles('liens-morts.md') == ''
+        run: echo "Aucun lien mort : aucune issue ouverte, aucun courriel envoye."
